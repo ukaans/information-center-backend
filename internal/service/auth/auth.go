@@ -8,10 +8,10 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/ukaans/information-center/internal/model"
-	"github.com/ukaans/information-center/internal/platform/apperr"
-	"github.com/ukaans/information-center/internal/platform/logger"
-	"github.com/ukaans/information-center/internal/repository"
+	"github.com/ukaans/information-center-backend/internal/model"
+	"github.com/ukaans/information-center-backend/internal/platform/apperr"
+	"github.com/ukaans/information-center-backend/internal/platform/logger"
+	"github.com/ukaans/information-center-backend/internal/repository"
 )
 
 type Service struct {

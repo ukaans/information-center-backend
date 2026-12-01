@@ -6,12 +6,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	authapi "github.com/ukaans/information-center/internal/api/admin/auth"
-	"github.com/ukaans/information-center/internal/api/health"
-	"github.com/ukaans/information-center/internal/middleware"
-	"github.com/ukaans/information-center/internal/platform/apperr"
-	"github.com/ukaans/information-center/internal/platform/response"
-	"github.com/ukaans/information-center/internal/service/auth"
+	authapi "github.com/ukaans/information-center-backend/internal/api/admin/auth"
+	"github.com/ukaans/information-center-backend/internal/api/health"
+	"github.com/ukaans/information-center-backend/internal/middleware"
+	"github.com/ukaans/information-center-backend/internal/platform/apperr"
+	"github.com/ukaans/information-center-backend/internal/platform/response"
+	"github.com/ukaans/information-center-backend/internal/service/auth"
 )
 
 type Options struct {

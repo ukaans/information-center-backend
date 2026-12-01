@@ -6,8 +6,8 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 
-	"github.com/ukaans/information-center/internal/config"
-	"github.com/ukaans/information-center/internal/platform/apperr"
+	"github.com/ukaans/information-center-backend/internal/config"
+	"github.com/ukaans/information-center-backend/internal/platform/apperr"
 )
 
 // Claims 只放鉴权必需字段：身份（uid）、租户（tid）、角色。

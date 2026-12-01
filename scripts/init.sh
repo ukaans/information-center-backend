@@ -3,7 +3,7 @@
 # 用法：
 #   ./scripts/init.sh <github-user> [remote-url]
 # 例：
-#   ./scripts/init.sh yourname https://github.com/yourname/information-center.git
+#   ./scripts/init.sh yourname https://github.com/yourname/information-center-backend.git
 set -euo pipefail
 
 if [ $# -lt 1 ]; then
@@ -12,9 +12,9 @@ if [ $# -lt 1 ]; then
 fi
 
 GITHUB_USER="$1"
-REMOTE_URL="${2:-https://github.com/${GITHUB_USER}/information-center.git}"
-OLD="github.com/ukaans/information-center"
-NEW="github.com/${GITHUB_USER}/information-center"
+REMOTE_URL="${2:-https://github.com/${GITHUB_USER}/information-center-backend.git}"
+OLD="github.com/ukaans/information-center-backend"
+NEW="github.com/${GITHUB_USER}/information-center-backend"
 
 echo "==> 模块路径: ${OLD} -> ${NEW}"
 # 只替换 .go / go.mod / Makefile / Dockerfile / yml 里的模块路径

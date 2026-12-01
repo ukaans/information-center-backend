@@ -48,6 +48,14 @@
 
 ## 变更记录
 
+### 2026-12-01 · 模块路径统一为 `information-center-backend`
+
+- 类型：重构
+- 变更：`github.com/ukaans/information-center` → `github.com/ukaans/information-center-backend`，涉及 `go.mod`、`Makefile` 的 `MODULE`、`scripts/check-deps.sh`、`scripts/init.sh` 和 20 个 Go 文件的 import，共 24 个受控文件（`DEVLOG.md` 里的历史条目按约定不改）
+- 原因：仓库已改名为 `information-center-backend`；module 路径与仓库名不一致时，`go get github.com/ukaans/information-center-backend/...` 会因路径不匹配而失败
+- 验证：`go build ./...`、`go vet ./...`、`go test ./...` 全部 0 退出码（单测输出显示新路径解析正常）；`bash scripts/check-deps.sh` 输出「✓ 依赖方向检查通过」；全仓已无旧路径残留
+- 影响：**新增代码一律按 `github.com/ukaans/information-center-backend/...` 引用**。运行时标识故意未改 —— docker-compose 项目名 `information-center`、镜像 `information-center/backend:dev`、日志 `serviceName`、JWT `issuer`，改动它们会让已有数据卷和本地已签发 token 失效
+
 ### 2026-12-01 · 新增开发日记
 
 - 类型：文档

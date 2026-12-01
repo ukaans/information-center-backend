@@ -7,7 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"github.com/ukaans/information-center/internal/config"
+	"github.com/ukaans/information-center-backend/internal/config"
 )
 
 // shutdown 是启动流程的逆序。每步都有超时，不无限等——

@@ -4,10 +4,10 @@ package authapi
 import (
 	"github.com/gin-gonic/gin"
 
-	"github.com/ukaans/information-center/internal/platform/apperr"
-	"github.com/ukaans/information-center/internal/platform/response"
-	"github.com/ukaans/information-center/internal/platform/tenantctx"
-	"github.com/ukaans/information-center/internal/service/auth"
+	"github.com/ukaans/information-center-backend/internal/platform/apperr"
+	"github.com/ukaans/information-center-backend/internal/platform/response"
+	"github.com/ukaans/information-center-backend/internal/platform/tenantctx"
+	"github.com/ukaans/information-center-backend/internal/service/auth"
 )
 
 type Handler struct{ svc *auth.Service }

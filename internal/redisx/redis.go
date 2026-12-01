@@ -9,7 +9,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/ukaans/information-center/internal/config"
+	"github.com/ukaans/information-center-backend/internal/config"
 )
 
 type Client struct {

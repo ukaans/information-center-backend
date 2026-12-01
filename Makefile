@@ -1,7 +1,7 @@
 # 所有命令都从仓库根目录执行；compose 文件在 deploy/ 下。
 COMPOSE      := docker compose -f deploy/docker-compose.yml
 GO           ?= go
-MODULE       := github.com/ukaans/information-center
+MODULE       := github.com/ukaans/information-center-backend
 BIN_DIR      := bin
 
 .PHONY: help up down logs ps migrate migrate-down migrate-reset build run test tidy fmt vet smoke clean

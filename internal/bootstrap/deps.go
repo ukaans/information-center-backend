@@ -5,11 +5,11 @@ package bootstrap
 import (
 	"sync/atomic"
 
-	"github.com/ukaans/information-center/internal/config"
-	"github.com/ukaans/information-center/internal/queue"
-	"github.com/ukaans/information-center/internal/redisx"
-	"github.com/ukaans/information-center/internal/repository"
-	"github.com/ukaans/information-center/internal/service/auth"
+	"github.com/ukaans/information-center-backend/internal/config"
+	"github.com/ukaans/information-center-backend/internal/queue"
+	"github.com/ukaans/information-center-backend/internal/redisx"
+	"github.com/ukaans/information-center-backend/internal/repository"
+	"github.com/ukaans/information-center-backend/internal/service/auth"
 )
 
 // Deps 显式持有全部依赖，避免各层自己 New 造成隐式耦合。

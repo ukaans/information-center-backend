@@ -3,7 +3,7 @@
 # 业务模块不得横向依赖（repository 不 import service/api 等）。
 set -uo pipefail
 
-MODULE="github.com/ukaans/information-center"
+MODULE="github.com/ukaans/information-center-backend"
 fail=0
 
 check() { # $1=包路径后缀  $2=禁止出现的 import 片段...

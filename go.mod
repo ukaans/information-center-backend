@@ -1,4 +1,4 @@
-module github.com/ukaans/information-center
+module github.com/ukaans/information-center-backend
 
 go 1.21
 

@@ -6,8 +6,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/ukaans/information-center/internal/platform/apperr"
-	"github.com/ukaans/information-center/internal/platform/response"
+	"github.com/ukaans/information-center-backend/internal/platform/apperr"
+	"github.com/ukaans/information-center-backend/internal/platform/response"
 )
 
 // RateLimit 是按 key（默认按 IP）的令牌桶。进程内实现，够用。

@@ -8,9 +8,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"github.com/ukaans/information-center/internal/platform/apperr"
-	"github.com/ukaans/information-center/internal/platform/logger"
-	"github.com/ukaans/information-center/internal/platform/response"
+	"github.com/ukaans/information-center-backend/internal/platform/apperr"
+	"github.com/ukaans/information-center-backend/internal/platform/logger"
+	"github.com/ukaans/information-center-backend/internal/platform/response"
 )
 
 // Recover 把 panic 转成 500，并记录堆栈。

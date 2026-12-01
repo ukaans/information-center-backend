@@ -6,8 +6,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"github.com/ukaans/information-center/internal/platform/logger"
-	"github.com/ukaans/information-center/internal/platform/tenantctx"
+	"github.com/ukaans/information-center-backend/internal/platform/logger"
+	"github.com/ukaans/information-center-backend/internal/platform/tenantctx"
 )
 
 // AccessLog 记录后台请求。接入端不挂这个中间件（QPS 太高）。

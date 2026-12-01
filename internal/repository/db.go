@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
-	"github.com/ukaans/information-center/internal/config"
+	"github.com/ukaans/information-center-backend/internal/config"
 )
 
 // DB 包一层 gorm.DB，对外只暴露构造函数与 Ping，

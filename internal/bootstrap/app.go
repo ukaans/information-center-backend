@@ -9,16 +9,16 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/ukaans/information-center/internal/api"
-	authapi "github.com/ukaans/information-center/internal/api/admin/auth"
-	"github.com/ukaans/information-center/internal/api/health"
-	"github.com/ukaans/information-center/internal/config"
-	"github.com/ukaans/information-center/internal/middleware"
-	"github.com/ukaans/information-center/internal/platform/logger"
-	"github.com/ukaans/information-center/internal/queue"
-	"github.com/ukaans/information-center/internal/redisx"
-	"github.com/ukaans/information-center/internal/repository"
-	"github.com/ukaans/information-center/internal/service/auth"
+	"github.com/ukaans/information-center-backend/internal/api"
+	authapi "github.com/ukaans/information-center-backend/internal/api/admin/auth"
+	"github.com/ukaans/information-center-backend/internal/api/health"
+	"github.com/ukaans/information-center-backend/internal/config"
+	"github.com/ukaans/information-center-backend/internal/middleware"
+	"github.com/ukaans/information-center-backend/internal/platform/logger"
+	"github.com/ukaans/information-center-backend/internal/queue"
+	"github.com/ukaans/information-center-backend/internal/redisx"
+	"github.com/ukaans/information-center-backend/internal/repository"
+	"github.com/ukaans/information-center-backend/internal/service/auth"
 )
 
 const serviceName = "information-center"

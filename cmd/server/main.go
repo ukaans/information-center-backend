@@ -8,8 +8,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/ukaans/information-center/internal/bootstrap"
-	"github.com/ukaans/information-center/internal/platform/logger"
+	"github.com/ukaans/information-center-backend/internal/bootstrap"
+	"github.com/ukaans/information-center-backend/internal/platform/logger"
 )
 
 func main() {

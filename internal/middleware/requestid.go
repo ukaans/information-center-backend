@@ -4,8 +4,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 
-	"github.com/ukaans/information-center/internal/platform/idgen"
-	"github.com/ukaans/information-center/internal/platform/logger"
+	"github.com/ukaans/information-center-backend/internal/platform/idgen"
+	"github.com/ukaans/information-center-backend/internal/platform/logger"
 )
 
 const (

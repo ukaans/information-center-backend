@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ukaans/information-center/internal/config"
-	"github.com/ukaans/information-center/internal/platform/apperr"
+	"github.com/ukaans/information-center-backend/internal/config"
+	"github.com/ukaans/information-center-backend/internal/platform/apperr"
 )
 
 func newIssuer(ttl time.Duration) *TokenIssuer {

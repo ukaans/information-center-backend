@@ -7,8 +7,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/ukaans/information-center/internal/model"
-	"github.com/ukaans/information-center/internal/platform/apperr"
+	"github.com/ukaans/information-center-backend/internal/model"
+	"github.com/ukaans/information-center-backend/internal/platform/apperr"
 )
 
 type UserRepo struct{ db *gorm.DB }
