@@ -1,0 +1,28 @@
+# env / secrets
+.env
+*.local
+
+# go
+/bin/
+/dist/
+*.test
+*.out
+
+# frontend
+web/node_modules/
+web/dist/
+node_modules/
+
+# logs
+logs/
+*.log
+
+# editor / os
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# scratch
+/tmp/
+*.bak

@@ -1,0 +1,38 @@
+# 说明：本项目以环境变量为主（12-Factor），本文件仅作为文档：
+# 列出所有可配置项、默认值与含义。实际加载以 env 优先。
+app:
+  env: dev                 # APP_ENV        dev/prod
+  auto_migrate: false      # AUTO_MIGRATE   兜底开关，生产保持 false
+
+http:
+  addr: ":8080"            # HTTP_ADDR
+  read_timeout: 15s        # HTTP_READ_TIMEOUT
+  write_timeout: 30s       # HTTP_WRITE_TIMEOUT
+  shutdown_timeout: 10s    # HTTP_SHUTDOWN_TIMEOUT
+  allow_origins:           # HTTP_ALLOW_ORIGINS  逗号分隔
+    - http://localhost:5173
+
+mysql:
+  dsn: ""                  # MYSQL_DSN  必填
+  max_open_conns: 50
+  max_idle_conns: 10
+  conn_max_lifetime: 30m
+  connect_timeout: 30s     # 启动时等待 MySQL 可用的最长时间
+
+redis:
+  addr: ""                 # REDIS_ADDR 必填
+  password: ""
+  db: 0
+
+queue:
+  analyze_capacity: 2000   # 分析队列容量，满即丢弃并计数
+  alert_capacity: 500      # 告警队列容量
+
+jwt:
+  secret: ""               # JWT_SECRET 必填，>=16 字符
+  issuer: information-center
+  ttl: 12h
+
+log:
+  level: info              # debug/info/warn/error
+  format: json             # json/console
