@@ -48,6 +48,24 @@
 
 ## 变更记录
 
+### 2026-12-02 · 支持 IDE 一键启动（依赖容器 + 自动迁移）
+
+- 类型：新增
+- 变更：
+  - 新增 `internal/config/dotenv.go`：`LoadDotEnv()` 向上查找 `.env` 并注入环境变量，已存在的环境变量不覆盖
+  - `cmd/server/main.go`、`cmd/migrate/main.go` 启动时调用 `LoadDotEnv()`，本地不再需要手工导出 `MYSQL_DSN` / `REDIS_ADDR` / `JWT_SECRET`
+  - 新增 `migrations/embed.go`（`//go:embed *.sql`）与 `internal/bootstrap/migrate.go`，`AUTO_MIGRATE=true` 时用内嵌迁移自动建表；DSN 自动补 `multiStatements=true`
+  - `internal/bootstrap/app.go` 在 redis 连接后、装配前加入「4b. 自动迁移」，启动顺序其余不变
+  - `.env.example` 补 `MYSQL_DSN` / `REDIS_ADDR` / `MYSQL_CONNECT_TIMEOUT=90s` / `AUTO_MIGRATE=true`，`LOG_FORMAT` 改 console
+  - 新增 `scripts/dev.ps1`：Docker 检查 → 起 mysql+redis → 等健康 → 迁移 → `go run ./cmd/server`，并自动停掉占 8080 的 compose backend
+  - 新增 `.idea/runConfigurations/{dev_up,server_local}.xml`；`.gitignore` 由 `.idea/` 改为 `.idea/*` + `!.idea/runConfigurations/`
+- 原因：IntelliJ 点绿三角时程序只读进程环境变量、依赖容器和建表都要手工准备，本地启动成本高
+- 验证：`go build ./...`、`go vet ./...` 均 0 退出码；`scripts/dev.ps1` 在 Docker Desktop 下跑通（依赖就绪 → 迁移 → `/health` 200）
+- 影响：
+  - `AUTO_MIGRATE` 从「只打日志」变为真实执行，仅限本地开发；生产/多实例仍用 `make migrate`，禁止开启
+  - 本地 `.env` 的 `MYSQL_DSN` 指向 `127.0.0.1:3306`，容器内由 compose 覆盖，二者互不影响
+  - IDE 运行配置开始入库，新增配置放 `.idea/runConfigurations/` 才会被 git 跟踪
+
 ### 2026-12-01 · 模块路径统一为 `information-center-backend`
 
 - 类型：重构

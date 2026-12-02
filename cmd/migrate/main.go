@@ -20,9 +20,14 @@ import (
 	"github.com/golang-migrate/migrate/v4"
 	_ "github.com/golang-migrate/migrate/v4/database/mysql"
 	_ "github.com/golang-migrate/migrate/v4/source/file"
+
+	"github.com/ukaans/information-center-backend/internal/config"
 )
 
 func main() {
+	// 本地直接 go run 时从 .env 取 MYSQL_DSN，不用先手工导出。
+	config.LoadDotEnv()
+
 	path := flag.String("path", "./migrations", "migrations 目录")
 	dbURL := flag.String("database", "", "数据库连接串（mysql://user:pass@tcp(host:port)/db）")
 	flag.Parse()

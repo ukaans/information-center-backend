@@ -17,8 +17,9 @@ node_modules/
 logs/
 *.log
 
-# editor / os
-.idea/
+# editor / os：忽略 IDE 本地状态，但保留共享运行配置
+.idea/*
+!.idea/runConfigurations/
 .vscode/
 .DS_Store
 Thumbs.db

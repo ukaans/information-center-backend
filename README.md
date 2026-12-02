@@ -27,6 +27,28 @@ bash scripts/smoke.sh         # 验收：7 项全绿
 
 打开 http://localhost:8080/health 与 http://localhost:8080/readyz 查看探针。
 
+### Windows + IntelliJ 一键启动（backend 在本机跑，方便调试）
+
+`cmd/server` 启动时会自动读取项目根目录的 `.env`（找不到就用系统环境变量），
+`.env` 里的 `AUTO_MIGRATE=true` 会让首次启动自动建表，所以只需一个动作：
+
+1. IntelliJ 安装 Go 插件（Ultimate 自带；Community 不支持 Go 调试），
+   `File → Project Structure → Project SDK` 选择本机 Go SDK。
+2. 运行配置下拉框选 **`dev-up (deps + migrate + server)`**，点绿色运行。
+   它执行 `scripts/dev.ps1`：生成 `.env` → `docker compose up -d mysql redis` → 等 mysql 健康 → 迁移 → `go run ./cmd/server`。
+3. 只想打断点调代码时用 **`server (local)`** 配置；前提是依赖容器已经在跑。
+
+等价的手工命令：
+
+```powershell
+Copy-Item .env.example .env
+docker compose -f deploy/docker-compose.yml up -d mysql redis
+go run ./cmd/server            # AUTO_MIGRATE=true 自动建表
+```
+
+> compose 的 backend 容器同样会占用 8080，`dev.ps1` 会自动把它停掉；
+> 想跑完整容器栈仍用 `make up`。`make` 需要 bash，Windows 下用 `scripts/dev.ps1` 代替。
+
 演示账号（仅本地种子数据）：
 
 | 租户 | 账号 | 密码 | 角色 |
@@ -92,6 +114,9 @@ make fmt      # gofmt + go mod tidy
 make logs     # 跟 backend 日志
 make down     # 停止（保留数据卷）
 ```
+
+本地直跑所需的 `MYSQL_DSN` / `REDIS_ADDR` / `JWT_SECRET` 已写进 `.env.example`；
+程序会自己加载 `.env`，IDE 里不用再手填环境变量。
 
 ## License
 

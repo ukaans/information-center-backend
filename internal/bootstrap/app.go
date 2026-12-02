@@ -30,6 +30,7 @@ const serviceName = "information-center"
 //  2. logger       之后所有日志都带 service/env
 //  3. mysql        Ping 通过才继续
 //  4. redis        Ping 通过才继续
+//  4b. migrate     AUTO_MIGRATE=true 时执行内嵌迁移（仅本地开发）
 //  5. repository / queue / service 纯构造
 //  6. worker       消费者必须早于 HTTP 生产者启动
 //  7. http         此时 /health 可用，/readyz 仍 503
@@ -70,6 +71,15 @@ func Run(ctx context.Context) error {
 		return fmt.Errorf("open redis: %w", err)
 	}
 	log.Info("redis connected")
+
+	// 4b. 自动迁移（仅本地开发：AUTO_MIGRATE=true），生产交给 migrate 容器
+	if cfg.App.AutoMigrate {
+		if err := autoMigrate(cfg.MySQL.DSN, log); err != nil {
+			_ = rdb.Close()
+			_ = db.Close()
+			return fmt.Errorf("auto migrate: %w", err)
+		}
+	}
 
 	// 5. 装配
 	deps := &Deps{
